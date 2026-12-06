@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rung Up! — a one-letter-at-a-time word climb</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="app" aria-label="Rung Up word game">
+  <!-- Title / how-to-play screen -->
+  <section id="screen-title" class="screen">
+    <h1 class="logo">RUNG&nbsp;UP!</h1>
+    <p class="tagline">Climb from one word to another — one letter at a time.</p>
+    <div class="ladder-demo" aria-hidden="true">
+      <span class="demo-word">C A T</span><span class="demo-arrow">↓</span>
+      <span class="demo-word">C <b>O</b> T</span><span class="demo-arrow">↓</span>
+      <span class="demo-word">D <b>O</b> T</span><span class="demo-arrow">↓</span>
+      <span class="demo-word">D O <b>G</b></span>
+    </div>
+    <div class="howto">
+      <h2>How to play</h2>
+      <ul>
+        <li><b>The twist:</b> every rung changes <b>exactly one letter</b> of the word above it — and every rung must be a real word.</li>
+        <li><b>Goal:</b> climb from the start word at the top to the target word at the bottom, in as few rungs as you can, before the timer runs out.</li>
+        <li><b>Scoring:</b> each good rung earns 10 points, multiplied by your streak (up to ×5). Finish a level fast for a time bonus. Three wrong rungs cost a heart — lose all three and the climb ends.</li>
+        <li><b>Hint:</b> stuck? The Hint button reveals the next rung on the shortest ladder. It costs 15 points and breaks your streak.</li>
+      </ul>
+      <h2>Controls</h2>
+      <ul>
+        <li><b>Type</b> letters to fill the next rung, <b>Backspace</b> to fix it, <b>Enter</b> to climb.</li>
+        <li><b>Mouse:</b> click the on-screen letter tiles, or the Hint / Restart buttons.</li>
+      </ul>
+    </div>
+    <button id="btn-start" class="big-btn">Start climbing</button>
+    <p class="best-line">Best climb: <span id="best-score">0</span> points</p>
+  </section>
+
+  <!-- Play screen -->
+  <section id="screen-play" class="screen" hidden>
+    <header class="hud">
+      <div class="hud-item"><span class="hud-label">Level</span><span id="hud-level">1</span></div>
+      <div class="hud-item"><span class="hud-label">Score</span><span id="hud-score">0</span></div>
+      <div class="hud-item"><span class="hud-label">Streak</span><span id="hud-streak">×1</span></div>
+      <div class="hud-item"><span class="hud-label">Hearts</span><span id="hud-hearts">♥♥♥</span></div>
+      <div class="hud-item hud-time"><span class="hud-label">Time</span><span id="hud-time">90</span></div>
+    </header>
+    <div id="time-bar"><div id="time-fill"></div></div>
+    <p class="target-line">Climb from <b id="start-word">CAT</b> to <b id="target-word">DOG</b> <span id="par-line"></span></p>
+    <ol id="ladder" class="ladder" aria-label="Word ladder"></ol>
+    <div id="current-rung" class="current-rung" aria-label="Next rung"></div>
+    <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+    <div id="keyboard" class="keyboard" aria-label="Letter tiles"></div>
+    <div class="play-buttons">
+      <button id="btn-hint" class="btn">💡 Hint (−15)</button>
+      <button id="btn-restart" class="btn">↻ Restart</button>
+    </div>
+  </section>
+
+  <!-- Level complete / game over screen -->
+  <section id="screen-end" class="screen" hidden>
+    <h1 id="end-title">Level complete!</h1>
+    <p id="end-detail" class="end-detail"></p>
+    <p class="end-score">Score: <b id="end-score">0</b></p>
+    <p class="end-best">Best climb: <b id="end-best">0</b></p>
+    <button id="btn-next" class="big-btn">Next level</button>
+    <button id="btn-again" class="big-btn">Play again</button>
+  </section>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
